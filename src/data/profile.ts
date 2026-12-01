@@ -69,7 +69,7 @@ export const profile: Profile = {
     { label: "Contact", href: "/contact" },
   ],
   highlights: [
-    { value: "4", label: "Preprints" },
+    { value: "6", label: "Preprints" },
     { value: "SPDEs", label: "Current focus" },
     { value: "2025 Fall", label: "PhD started" },
   ],
@@ -82,7 +82,7 @@ export const profile: Profile = {
     {
       degree: "Master of Science in Mathematics and Applied Mathematics",
       institution: "University of Science and Technology of China",
-      period: "2023 - 2024",
+      period: "2023 - 2025",
     },
     {
       degree: "Bachelor of Science in Mathematics and Applied Mathematics",
@@ -91,6 +91,42 @@ export const profile: Profile = {
     },
   ],
   publications: [
+    {
+      title: "Exact exponential growth for one-dimensional wave equations with time-dependent potentials",
+      authors: ["Raluca M. Balan", "Le Chen", "Jinxin Wang"],
+      venue: "arXiv preprint",
+      year: "2026",
+      type: "preprint",
+      status: "Preprint",
+      keywords: [
+        "Wave equation",
+        "Time-dependent potential",
+        "Exponential growth",
+        "Variational formula",
+      ],
+      bibtexKey: "BCW26c",
+      arxivId: "2611.38873",
+      url: "https://arxiv.org/abs/2611.38873",
+      doi: "10.48550/arXiv.2611.38873",
+    },
+    {
+      title: "Exact super-exponential moment growth for the one-dimensional hyperbolic Anderson model: Skorohod regime",
+      authors: ["Raluca M. Balan", "Le Chen", "Jinxin Wang"],
+      venue: "arXiv preprint",
+      year: "2026",
+      type: "preprint",
+      status: "Preprint",
+      keywords: [
+        "Hyperbolic Anderson model",
+        "Skorohod solution",
+        "Exact moment asymptotics",
+        "Space-time colored noise",
+      ],
+      bibtexKey: "BCW26b",
+      arxivId: "2611.37647",
+      url: "https://arxiv.org/abs/2611.37647",
+      doi: "10.48550/arXiv.2611.37647",
+    },
     {
       title: "A functional central limit theorem for the KPZ equation with narrow wedge initial data",
       authors: ["Raluca M. Balan", "Le Chen", "Jinxin Wang"],
