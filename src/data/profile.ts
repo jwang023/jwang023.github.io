@@ -26,6 +26,20 @@ export type Education = {
   degree: string;
   institution: string;
   period: string;
+  /** Optional extra line, e.g. the thesis. */
+  note?: string;
+};
+
+/** Text with optional inline links: plain strings and { text, href } pieces. */
+export type RichText = Array<string | { text: string; href: string }>;
+
+/** One dated line on the Activities & Awards or Brief CV page. */
+export type Entry = {
+  kind?: string;
+  title: string;
+  titleHref?: string;
+  detail?: RichText;
+  date: string;
 };
 
 export type Profile = {
@@ -45,6 +59,14 @@ export type Profile = {
   highlights: Highlight[];
   education: Education[];
   publications: Publication[];
+  /** Research areas shown as tags on the home page. */
+  interests: string[];
+  /** Newest first. */
+  activities: Entry[];
+  /** Newest first. */
+  awards: Entry[];
+  /** Newest first. */
+  teaching: Entry[];
 };
 
 export const profile: Profile = {
@@ -65,13 +87,22 @@ export const profile: Profile = {
     { label: "Home", href: "/" },
     { label: "Brief CV", href: "/brief-cv" },
     { label: "Publications", href: "/research" },
+    { label: "Activities & Awards", href: "/activities" },
     { label: "Plog", href: "/plog" },
     { label: "Contact", href: "/contact" },
   ],
+  // The preprint count on the home page is computed from `publications`.
   highlights: [
-    { value: "6", label: "Preprints" },
     { value: "SPDEs", label: "Current focus" },
-    { value: "2025 Fall", label: "PhD started" },
+    { value: "Fall 2025", label: "PhD started" },
+  ],
+  interests: [
+    "Stochastic analysis",
+    "SPDEs",
+    "Malliavin calculus",
+    "Anderson models",
+    "KPZ equation",
+    "Lévy noise",
   ],
   education: [
     {
@@ -80,9 +111,10 @@ export const profile: Profile = {
       period: "2025 - Present",
     },
     {
-      degree: "Master of Science in Mathematics and Applied Mathematics",
+      degree: "Master of Science in Probability Theory and Mathematical Statistics",
       institution: "University of Science and Technology of China",
       period: "2023 - 2025",
+      note: "Thesis: Comparison theorems for stochastic differential equations (advisor: Tusheng Zhang)",
     },
     {
       degree: "Bachelor of Science in Mathematics and Applied Mathematics",
@@ -193,6 +225,96 @@ export const profile: Profile = {
       arxivId: "2604.24914",
       url: "https://arxiv.org/abs/2604.24914",
       doi: "10.48550/arXiv.2604.24914",
+    },
+  ],
+  activities: [
+    {
+      kind: "Organization",
+      title: "Member of the Local Organizing Committee",
+      detail: [
+        { text: "Probability and AI 2027", href: "https://jwang023.github.io/probai2027/" },
+        " workshop, University of Ottawa",
+      ],
+      date: "June 28–30, 2027",
+    },
+    {
+      kind: "Talk",
+      title: "Montreal Probability Student Research Day",
+      detail: ["Université du Québec à Montréal (UQAM), Montréal"],
+      date: "February 19, 2027",
+    },
+    {
+      kind: "Poster",
+      title: "A functional central limit theorem for the KPZ equation with narrow wedge initial data",
+      titleHref: "https://arxiv.org/abs/2610.27219",
+      detail: [
+        "AARMS-CMS Student Poster Session, ",
+        { text: "2026 CMS Winter Meeting", href: "https://winter26.cms.math.ca/" },
+        ", Montréal",
+      ],
+      date: "December 11–14, 2026",
+    },
+    {
+      kind: "Talk",
+      title: "Young Researchers in Probability",
+      detail: ["University of Ottawa, Ottawa"],
+      date: "September 23, 2026",
+    },
+    {
+      kind: "Mentoring",
+      title: "Mentoring of undergraduate student Matis Le Gall",
+      detail: [
+        { text: "École Normale Supérieure Paris-Saclay", href: "https://ens-paris-saclay.fr/en" },
+      ],
+      date: "2026",
+    },
+  ],
+  awards: [
+    {
+      kind: "Research award",
+      title: "Mitacs Globalink Research Award",
+      titleHref: "https://www.mitacs.ca/our-programs/globalink-research-award/",
+      detail: [
+        "Research visit to Auburn University, working with ",
+        { text: "Professor Le Chen", href: "https://webhome.auburn.edu/~lzc0090/" },
+        ", on a functional central limit theorem for the Kardar–Parisi–Zhang (KPZ) equation",
+      ],
+      date: "October 6 – December 9, 2026",
+    },
+    {
+      kind: "Scholarship",
+      title: "Doctoral Admission Scholarship",
+      detail: ["University of Ottawa"],
+      date: "2025 – 2029",
+    },
+    {
+      kind: "Scholarship",
+      title: "International Doctoral Scholarship",
+      detail: ["University of Ottawa"],
+      date: "2025 – 2029",
+    },
+    {
+      kind: "Scholarship",
+      title: "Graduate Academic Scholarship",
+      detail: ["University of Science and Technology of China"],
+      date: "2023 – 2025",
+    },
+  ],
+  teaching: [
+    {
+      title: "Teaching Assistant, Math Help Centre",
+      detail: ["University of Ottawa"],
+      date: "Winter 2026",
+    },
+    {
+      title: "Teaching Assistant, MAT 1320 Calculus I",
+      detail: ["University of Ottawa"],
+      date: "Fall 2025",
+    },
+    {
+      title: "Teaching Assistant, Mathematical Analysis",
+      detail: ["University of Science and Technology of China"],
+      date: "Spring 2022 – Spring 2023",
     },
   ],
 };

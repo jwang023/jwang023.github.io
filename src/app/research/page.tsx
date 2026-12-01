@@ -10,19 +10,22 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
+  const total = profile.publications.length;
+
   return (
     <section className="bg-paper">
       <Container className="py-16 lg:py-20">
         <SectionHeader
           eyebrow="Publications"
           title="Publications and preprints"
-          description="Research output is collected here."
+          description="Newest first. Authors are listed alphabetically, as is the convention in mathematics."
         />
-        <div className="mt-8">
-          {profile.publications.map((publication) => (
+        <div className="mt-10 divide-y divide-line rounded-lg border border-line bg-white shadow-sm">
+          {profile.publications.map((publication, i) => (
             <PublicationItem
               key={publication.bibtexKey}
               publication={publication}
+              number={total - i}
             />
           ))}
         </div>

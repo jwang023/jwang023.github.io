@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 
 export function ContactBlock() {
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_220px]">
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_220px]">
       <a
         href={`mailto:${profile.email}`}
         className="rounded-lg border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft"

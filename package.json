@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint"
+    "lint": "next lint",
+    "thumbs": "python3 scripts/make-thumbs.py"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

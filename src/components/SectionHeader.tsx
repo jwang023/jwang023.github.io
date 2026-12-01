@@ -1,10 +1,14 @@
 type SectionHeaderProps = {
   eyebrow?: string;
   title: string;
-  description?: string;
+  description?: React.ReactNode;
+  /** h1 for the page title (default); h2 for a section inside a page. */
+  as?: "h1" | "h2";
 };
 
-export function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, description, as = "h1" }: SectionHeaderProps) {
+  const Heading = as;
+
   return (
     <div className="max-w-3xl">
       {eyebrow ? (
@@ -12,11 +16,21 @@ export function SectionHeader({ eyebrow, title, description }: SectionHeaderProp
           {eyebrow}
         </p>
       ) : null}
-      <h1 className="mt-3 font-serif text-4xl font-semibold tracking-normal text-ink sm:text-5xl">
+      <Heading
+        className={`${eyebrow ? "mt-3" : ""} text-balance font-serif font-semibold tracking-normal text-ink ${
+          as === "h1" ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl"
+        }`}
+      >
         {title}
-      </h1>
+      </Heading>
       {description ? (
-        <p className="mt-5 text-lg leading-8 text-muted">{description}</p>
+        <p
+          className={`text-muted ${
+            as === "h1" ? "mt-5 text-lg leading-8" : "mt-4 text-base leading-7"
+          }`}
+        >
+          {description}
+        </p>
       ) : null}
     </div>
   );

@@ -16,7 +16,18 @@ export default function ContactPage() {
         <SectionHeader
           eyebrow="Contact"
           title="Get in touch"
-          description={`The best contact method is email: ${profile.email}.`}
+          description={
+            <>
+              The best contact method is email:{" "}
+              <a
+                href={`mailto:${profile.email}`}
+                className="font-medium text-signal underline-offset-4 hover:underline"
+              >
+                {profile.email}
+              </a>
+              .
+            </>
+          }
         />
         <div className="mt-12 max-w-5xl">
           <ContactBlock />
